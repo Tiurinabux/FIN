@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1728">
+  <meta name="description" content="Ведение учёта, отчётность и налоговое планирование для бизнеса любого масштаба.">
+  <title>Бухгалтерия без стресса и штрафов</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #101c2d;
+      --muted: #657386;
+      --navy: #0b1728;
+      --navy-soft: #12243a;
+      --paper: #f5f7f7;
+      --white: #fff;
+      --line: #e5e9e9;
+      --mint: #9be8cb;
+      --teal: #2bc69a;
+      --sky: #68c8f4;
+      --violet: #a39bff;
+      --amber: #ffd38a;
+      --radius: 22px;
+      --shadow: 0 22px 70px rgba(18, 36, 58, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .hero-shell {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 82% 20%, rgba(64, 173, 159, .16), transparent 34%),
+        radial-gradient(ellipse at 15% 100%, rgba(67, 102, 196, .18), transparent 42%),
+        var(--navy);
+    }
+    .hero-shell::before {
+      position: absolute; z-index: -1; inset: 0; content: ""; opacity: .2;
+      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 62px 62px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 720; letter-spacing: -.02em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: var(--navy); background: linear-gradient(135deg, var(--mint), #63c8ef); box-shadow: 0 5px 22px rgba(91, 218, 190, .2); }
+    .brand-mark svg { width: 19px; }
+    .top-note { display: flex; align-items: center; gap: 10px; color: #b9c6d4; font-size: 12px; letter-spacing: .02em; }
+    .top-note::before { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 14px var(--teal); content: ""; }
+    .hero { min-height: 594px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 30px; padding-block: 78px 93px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; color: #b5c5d2; font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow span { width: 28px; height: 1px; background: var(--mint); }
+    h1 { max-width: 720px; margin: 0; font-size: clamp(48px, 6.4vw, 82px); font-weight: 720; line-height: .99; letter-spacing: -.065em; }
+    .gradient-text { color: transparent; background: linear-gradient(105deg, #a5f0d5 8%, #72d8df 48%, #a6a0ff 100%); -webkit-background-clip: text; background-clip: text; }
+    .hero-copy { max-width: 520px; margin: 26px 0 0; color: #bdc8d4; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.65; }
+    .hero-actions { display: flex; align-items: center; gap: 19px; margin-top: 33px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 13px; min-height: 50px; padding: 0 20px; border: 0; border-radius: 13px; background: linear-gradient(105deg, #a5f0d5, #69d5cf); color: #0d2430; font-size: 13px; font-weight: 750; transition: transform .2s, box-shadow .2s; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(91, 218, 190, .22); }
+    .button svg { width: 16px; }
+    .hero-hint { color: #94a5b6; font-size: 12px; }
+    .hero-visual { position: relative; min-height: 370px; display: grid; place-items: center; }
+    .orb { position: absolute; width: 320px; aspect-ratio: 1; border: 1px solid rgba(158, 232, 214, .19); border-radius: 50%; box-shadow: 0 0 0 31px rgba(158,232,214,.025), 0 0 0 64px rgba(158,232,214,.02); }
+    .orb::before, .orb::after { position: absolute; width: 7px; height: 7px; border-radius: 50%; content: ""; background: var(--mint); box-shadow: 0 0 18px 3px rgba(155,232,203,.45); }
+    .orb::before { top: 39px; right: 61px; }
+    .orb::after { left: 6px; bottom: 91px; width: 5px; height: 5px; background: var(--violet); }
+    .ledger-card { position: relative; z-index: 1; width: min(340px, 86%); padding: 23px; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; background: linear-gradient(145deg, rgba(31,53,75,.96), rgba(16,32,50,.93)); box-shadow: 0 28px 85px rgba(0,0,0,.3); transform: rotate(-3deg); }
+    .ledger-head { display: flex; justify-content: space-between; align-items: center; color: #a9b9c8; font-size: 11px; }
+    .ledger-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: var(--mint); background: rgba(155,232,203,.1); }
+    .ledger-icon svg { width: 17px; }
+    .ledger-title { margin: 20px 0 6px; color: #f4f7f9; font-size: 20px; font-weight: 650; letter-spacing: -.04em; }
+    .ledger-caption { margin: 0; color: #8294a6; font-size: 11px; }
+    .ledger-rule { height: 1px; margin: 18px 0; background: rgba(255,255,255,.1); }
+    .ledger-row { display: flex; align-items: center; gap: 11px; padding: 10px 0; color: #d6e0e7; font-size: 12px; }
+    .check { width: 19px; height: 19px; display: grid; place-items: center; border-radius: 6px; color: var(--mint); background: rgba(155,232,203,.1); font-size: 12px; }
+    .ledger-row small { margin-left: auto; color: #8395a5; font-size: 10px; }
+    .floating-note { position: absolute; z-index: 2; right: 1%; bottom: 24px; display: flex; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid rgba(255,255,255,.13); border-radius: 12px; background: #182b40; color: #d7e1e8; font-size: 11px; box-shadow: 0 15px 35px rgba(0,0,0,.2); }
+    .floating-note b { display: block; margin-bottom: 3px; color: #f5f7f9; font-size: 12px; }
+    .floating-spark { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 8px; background: rgba(163,155,255,.16); color: #bbb5ff; }
+    .floating-spark svg { width: 15px; }
+    .section { padding-block: 94px; }
+    .section-kicker { margin: 0 0 13px; color: #4a9c86; font-size: 11px; font-weight: 760; letter-spacing: .16em; text-transform: uppercase; }
+    .section-heading { max-width: 700px; margin: 0; font-size: clamp(32px, 4.3vw, 49px); font-weight: 680; line-height: 1.08; letter-spacing: -.055em; }
+    .section-intro { max-width: 500px; margin: 15px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 39px; }
+    .skill-card { position: relative; min-height: 250px; overflow: hidden; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+    .skill-card:hover { transform: translateY(-7px); border-color: rgba(43,198,154,.55); box-shadow: var(--shadow); }
+    .skill-index { display: flex; justify-content: space-between; align-items: center; color: #91a0aa; font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+    .skill-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; color: #238a73; background: #e9f7f1; }
+    .skill-icon svg { width: 20px; height: 20px; }
+    .skill-card h3 { margin: 24px 0 9px; font-size: 20px; font-weight: 680; letter-spacing: -.035em; }
+    .skill-card p { max-width: 290px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .skill-arrow { position: absolute; right: 23px; bottom: 21px; color: #9babb2; font-size: 20px; transition: color .2s, transform .2s; }
+    .skill-card:hover .skill-arrow { color: #239d7d; transform: translate(3px,-3px); }
+    .cases-section { padding-block: 82px; background: #eaf0ef; }
+    .cases-top { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+    .cases-caption { max-width: 250px; margin: 0 0 4px; color: #73817f; font-size: 12px; line-height: 1.6; }
+    .cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 37px; }
+    .case-card { position: relative; overflow: hidden; min-height: 264px; padding: 28px; border-radius: var(--radius); color: #f6faf8; background: var(--navy-soft); }
+    .case-card:nth-child(2) { background: #173a3c; }
+    .case-card::after { position: absolute; right: -55px; bottom: -130px; width: 260px; height: 260px; border: 1px solid rgba(155,232,203,.13); border-radius: 50%; box-shadow: 0 0 0 27px rgba(155,232,203,.035), 0 0 0 55px rgba(155,232,203,.025); content: ""; }
+    .case-label { display: inline-flex; align-items: center; gap: 8px; color: #a8dac8; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .case-label::before { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); content: ""; }
+    .case-card h3 { position: relative; z-index: 1; max-width: 420px; margin: 22px 0 10px; font-size: 23px; font-weight: 620; line-height: 1.17; letter-spacing: -.04em; }
+    .case-card p { position: relative; z-index: 1; max-width: 420px; margin: 0; color: #b7c7cb; font-size: 13px; line-height: 1.7; }
+    .case-flow { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; margin-top: 24px; color: #d4e3df; font-size: 10px; }
+    .case-flow span { padding: 7px 9px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.035); }
+    .case-flow i { color: #7da99c; font-style: normal; }
+    .tool-section { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; align-items: center; padding-block: 89px; }
+    .tool-section .section-heading { font-size: clamp(30px, 3.8vw, 43px); }
+    .tags-panel { padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: 0 12px 40px rgba(18,36,58,.045); }
+    .tags-label { margin: 0 0 18px; color: #82908f; font-size: 10px; font-weight: 720; letter-spacing: .14em; text-transform: uppercase; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { padding: 10px 13px; border: 1px solid #e3eae7; border-radius: 999px; background: #f8fbf9; color: #40534f; font-size: 12px; font-weight: 570; transition: border-color .2s, background .2s, transform .2s; }
+    .tag:hover { transform: translateY(-2px); border-color: #a8ddca; background: #effaf5; }
+    .closing { padding-block: 44px; border-top: 1px solid rgba(255,255,255,.1); background: var(--navy); color: #dce5ea; }
+    .closing-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .closing-title { margin: 0; font-size: 19px; font-weight: 620; letter-spacing: -.03em; }
+    .closing-sub { margin: 7px 0 0; color: #91a3b2; font-size: 12px; }
+    .closing .button { flex: 0 0 auto; }
+    .footer { padding-block: 20px; background: #081321; color: #7e8d9b; font-size: 10px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; }
+    @media (max-width: 820px) {
+      .hero { min-height: auto; grid-template-columns: 1fr .78fr; gap: 8px; padding-block: 70px 75px; }
+      .hero-visual { min-height: 310px; }
+      .orb { width: 245px; }
+      .ledger-card { padding: 18px; }
+      .floating-note { right: -1%; bottom: 3px; }
+      .tool-section { gap: 35px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 36px, 520px); }
+      .topbar { height: 70px; }
+      .top-note { max-width: 140px; font-size: 10px; }
+      .hero { grid-template-columns: 1fr; padding-block: 60px 48px; }
+      h1 { max-width: 540px; font-size: clamp(48px, 13vw, 68px); }
+      .hero-copy { margin-top: 20px; font-size: 16px; }
+      .hero-actions { flex-wrap: wrap; margin-top: 25px; }
+      .hero-visual { min-height: 305px; margin-top: 12px; }
+      .orb { width: 248px; }
+      .ledger-card { width: min(330px, 84%); transform: rotate(-2deg); }
+      .floating-note { right: 0; bottom: -2px; }
+      .section { padding-block: 67px; }
+      .skills-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 27px; }
+      .skill-card { min-height: 210px; padding: 22px; }
+      .skill-card h3 { margin-top: 18px; }
+      .cases-section { padding-block: 65px; }
+      .cases-top { display: block; }
+      .cases-caption { margin-top: 14px; }
+      .cases-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 25px; }
+      .case-card { min-height: 245px; padding: 23px; }
+      .case-card h3 { font-size: 21px; }
+      .case-flow { flex-wrap: wrap; }
+      .tool-section { grid-template-columns: 1fr; gap: 25px; padding-block: 67px; }
+      .tags-panel { padding: 20px; }
+      .closing { padding-block: 34px; }
+      .closing-inner { align-items: flex-start; flex-direction: column; }
+      .closing .button { width: 100%; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-shell" id="top">
+    <div class="wrap">
+      <nav class="topbar" aria-label="Основная навигация">
+        <a class="brand" href="#top" aria-label="Баланс — на главную">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5h14M7.5 14l3-3 2.5 2 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 8H19v1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>БАЛАНС</span>
+        </a>
+        <span class="top-note">Порядок в цифрах — спокойствие в делах</span>
+      </nav>
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> Бухгалтерский сервис для бизнеса</p>
+          <h1>Бухгалтерия<br><span class="gradient-text">без стресса</span><br>и штрафов</h1>
+          <p class="hero-copy">Ведение учёта, отчётность и налоговое планирование — для бизнеса любого масштаба</p>
+          <div class="hero-actions">
+            <a class="button" href="#services">Посмотреть услуги <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="hero-hint">Понятно. Своевременно. По делу.</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orb"></div>
+          <div class="ledger-card">
+            <div class="ledger-head"><span>Система учёта</span><span class="ledger-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4.5h8l4 4v11H6v-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 4.5v4h4M9 13h6m-6 3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+            <p class="ledger-title">Всё под контролем</p>
+            <p class="ledger-caption">Рабочий ритм без лишней суеты</p>
+            <div class="ledger-rule"></div>
+            <div class="ledger-row"><span class="check">✓</span> Учёт ведётся <small>регулярно</small></div>
+            <div class="ledger-row"><span class="check">✓</span> Сроки на виду <small>заранее</small></div>
+            <div class="ledger-row"><span class="check">✓</span> Отчётность готова <small>вовремя</small></div>
+          </div>
+          <div class="floating-note"><span class="floating-spark"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>Ясность в каждом шаге</b>От документов до планирования</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section wrap" id="services">
+      <p class="section-kicker">Чем помогаем</p>
+      <h2 class="section-heading">Сильная опора для повседневных решений</h2>
+      <p class="section-intro">Бухгалтерские процессы становятся понятными, когда у каждой задачи есть порядок и своё время.</p>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <div class="skill-index"><span>01 / УЧЁТ</span><span class="skill-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5h14v13H5zM8 9h8M8 12h8M8 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <h3>Ведение учёта</h3>
+          <p>Системная работа с документами и операциями бизнеса — с вниманием к деталям.</p>
+          <span class="skill-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="skill-card">
+          <div class="skill-index"><span>02 / ОТЧЁТНОСТЬ</span><span class="skill-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4.5h8l4 4v11H6v-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 4.5v4h4M9 13h6m-6 3h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+          <h3>Отчётность</h3>
+          <p>Подготовка и сдача отчётов в срок, чтобы обязательные задачи не становились авралом.</p>
+          <span class="skill-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="skill-card">
+          <div class="skill-index"><span>03 / ПЛАНИРОВАНИЕ</span><span class="skill-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18.5V12m7 6.5V6m7 12.5v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 19.5h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
+          <h3>Налоговое планирование</h3>
+          <p>Оценка налоговых задач и планирование обязательств с учётом особенностей бизнеса.</p>
+          <span class="skill-arrow" aria-hidden="true">↗</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="cases-section" aria-labelledby="cases-title">
+      <div class="wrap">
+        <div class="cases-top">
+          <div><p class="section-kicker">Примеры задач</p><h2 class="section-heading" id="cases-title">Когда нужен порядок</h2></div>
+          <p class="cases-caption">Типовые ситуации, в которых выручает внимательное бухгалтерское сопровождение.</p>
+        </div>
+        <div class="cases-grid">
+          <article class="case-card">
+            <span class="case-label">Пример задачи · учёт</span>
+            <h3>Документы копятся, а полной картины нет</h3>
+            <p>Выстроить регулярную обработку первичных документов и сверку операций, чтобы видеть состояние учёта.</p>
+            <div class="case-flow"><span>Документы</span><i>→</i><span>Сверка</span><i>→</i><span>Порядок</span></div>
+          </article>
+          <article class="case-card">
+            <span class="case-label">Пример задачи · планирование</span>
+            <h3>Важно заранее понимать предстоящие платежи</h3>
+            <p>Собрать календарь отчётности и налоговых обязательств, чтобы планировать рабочий график и денежный поток.</p>
+            <div class="case-flow"><span>Календарь</span><i>→</i><span>План</span><i>→</i><span>Контроль</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-section wrap" aria-labelledby="tools-title">
+      <div>
+        <p class="section-kicker">Рабочая система</p>
+        <h2 class="section-heading" id="tools-title">Ключевые процессы — в фокусе</h2>
+        <p class="section-intro">Теги помогают быстро увидеть, какие задачи закрывает бухгалтерское сопровождение.</p>
+      </div>
+      <div class="tags-panel">
+        <p class="tags-label">Направления и инструменты работы</p>
+        <div class="tags">
+          <span class="tag">Бухгалтерский учёт</span>
+          <span class="tag">Первичные документы</span>
+          <span class="tag">Сверки</span>
+          <span class="tag">Отчётность</span>
+          <span class="tag">Налоговый календарь</span>
+          <span class="tag">Планирование налогов</span>
+          <span class="tag">Контроль сроков</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap closing-inner">
+        <div><h2 class="closing-title">Пусть бухгалтерия работает спокойно</h2><p class="closing-sub">Учёт, отчётность и планирование — в одном понятном процессе.</p></div>
+        <a class="button" href="#services">Изучить направления <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>БАЛАНС · Бухгалтерский сервис</span><span>Надёжная опора для вашего бизнеса</span></div></footer>
+</body>
+</html>
